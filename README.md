@@ -9,7 +9,7 @@ Chrome extension (Manifest V3) that solves LinkedIn's daily games with one click
 
 A single **Solve All** button runs through every game sequentially.
 
-## Quick install (for friends)
+## Quick install
 
 ```bash
 git clone https://github.com/<your-username>/linkedingames.git
