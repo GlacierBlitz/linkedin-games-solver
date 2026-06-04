@@ -9,7 +9,7 @@ Chrome extension (Manifest V3) that solves LinkedIn's daily games with one click
 
 A single **Solve All** button runs through every game sequentially.
 
-## Quick install
+## Install
 
 ```bash
 git clone https://github.com/GlacierBlitz/linkedin-games-solver.git
@@ -27,24 +27,15 @@ Then in Chrome:
 
 That's it. Click the icon on any page, then click a game (or **Solve All**) — the extension navigates to LinkedIn and solves it.
 
+**To update later:** `git pull && npm run build`, then click the reload icon on the extension's card in `chrome://extensions`.
+
 A few heads-ups:
 
-- **The `debugger` permission is required.** Chrome will mention "Debug attached devices" when you load the extension — it's how we dispatch trusted input (LinkedIn's React handlers ignore synthetic clicks). Normal, expected.
+- **The `debugger` permission is required.** Chrome will mention "Debug attached devices" when you load the extension — it's how we dispatch trusted input via Chrome DevTools Protocol (`Input.dispatchMouseEvent` / `dispatchTouchEvent` / `dispatchKeyEvent`). LinkedIn's React handlers ignore synthetic (`isTrusted: false`) events, so this is the only reliable way to drive their UI.
 - **A yellow "LinkedIn Games Solver started debugging this browser" banner appears while a solve runs.** It auto-detaches when the solve finishes.
 - **API key is optional.** Only needed for Crossclimb and Pinpoint. Open Settings on the extension to choose a provider (OpenAI / Anthropic / Gemini), pick a model, and paste your key. Everything else solves locally for free.
 - **Using LLM features costs whatever your provider charges.** Each Crossclimb solve does 1–3 API calls; each Pinpoint solve does 1–5. Negligible on cheap models.
 - **This is against LinkedIn's Terms of Service.** Personal use among friends is unlikely to draw attention, but don't expect it to survive a takedown if LinkedIn notices.
-
-## Install (longer version)
-
-```bash
-npm install
-npm run build
-```
-
-Then load `dist/` as an unpacked extension as described above. To update later, `git pull && npm run build` and click the reload icon on the extension's card in `chrome://extensions`.
-
-The extension requires the **`debugger` permission** because LinkedIn's React handlers ignore untrusted (`isTrusted: false`) events. We dispatch real, trusted input via Chrome DevTools Protocol's `Input.dispatchMouseEvent` / `Input.dispatchTouchEvent` / `Input.dispatchKeyEvent`.
 
 ## Usage
 
