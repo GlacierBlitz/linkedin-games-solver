@@ -12,8 +12,8 @@ A single **Solve All** button runs through every game sequentially.
 ## Quick install (for friends)
 
 ```bash
-git clone https://github.com/<your-username>/linkedingames.git
-cd linkedingames
+git clone https://github.com/GlacierBlitz/linkedin-games-solver.git
+cd linkedin-games-solver
 npm install
 npm run build
 ```
