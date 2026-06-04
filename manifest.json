@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Games Solver",
+  "version": "0.1.0",
+  "description": "Solves LinkedIn daily games (Queens, Tango, Zip, Crossclimb, Pinpoint) with one click.",
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "LinkedIn Games Solver"
+  },
+  "options_page": "src/options/index.html",
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/games/*"],
+      "js": ["src/content/router.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage", "activeTab", "scripting", "debugger"],
+  "host_permissions": [
+    "https://www.linkedin.com/games/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ]
+}
