@@ -393,8 +393,9 @@ chrome.runtime.onMessage.addListener((msg: RuntimeMessage | { type: "lastStatus"
           batchProgress!.results.push({ game, result });
         }
         inFlight = null;
-        // Small breather between games so the navigation/cleanup settles.
-        await new Promise((r) => setTimeout(r, 500));
+        // 4-second breather between games so navigation/cleanup settles and
+        // each game's completion screen is visible briefly.
+        await new Promise((r) => setTimeout(r, 4000));
       }
       // Keep batchProgress around so popup can show the summary; clear after a delay.
       setTimeout(() => {

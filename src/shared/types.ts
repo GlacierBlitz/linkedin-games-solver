@@ -73,6 +73,13 @@ export const PROVIDER_MODELS: Record<LlmProvider, string[]> = {
     "gpt-5.4",
     "gpt-5.4-mini",
     "gpt-5.4-nano",
+    "gpt-4o",
+    "gpt-4o-mini",
+    "gpt-4.1",
+    "gpt-4.1-mini",
+    "o3",
+    "o3-mini",
+    "o4-mini",
   ],
   anthropic: [
     "claude-opus-4-8",
@@ -81,10 +88,11 @@ export const PROVIDER_MODELS: Record<LlmProvider, string[]> = {
     "claude-haiku-4-5-20251001",
   ],
   gemini: [
-    "gemini-3.5-flash",
-    "gemini-3.1-flash-lite",
     "gemini-2.5-pro",
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
+    "gemini-2.0-pro",
+    "gemini-2.0-flash",
+    "gemini-2.0-flash-lite",
   ],
 };
